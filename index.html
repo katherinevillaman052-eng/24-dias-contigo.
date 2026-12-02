@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5efff">
+  <title>24 días contigo ♡</title>
+  <style>
+    :root{
+      --lila:#b9a0df; --lila-oscuro:#8063aa; --menta:#b9dfd1;
+      --menta-oscuro:#548c78; --crema:#fffaf4; --tinta:#51465c;
+      --rosa:#f3cbd8; --sombra:0 12px 30px rgba(91,70,113,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; color:var(--tinta);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 10% 8%,rgba(185,160,223,.30),transparent 28%),
+        radial-gradient(circle at 90% 20%,rgba(185,223,209,.45),transparent 30%),
+        linear-gradient(135deg,#fbf7ff,#f4fbf7 55%,#fff8f4);
+    }
+    .wrap{width:min(1000px,92%);margin:auto;padding:38px 0 55px}
+    header{text-align:center;margin-bottom:26px}
+    .eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:.72rem;color:var(--lila-oscuro);font-weight:bold}
+    h1{font-family:Georgia,serif;font-size:clamp(2.2rem,7vw,4.2rem);font-weight:normal;margin:10px 0;color:#6f5b86}
+    .subtitle{font-size:1rem;line-height:1.6;max-width:600px;margin:0 auto;color:#766c7d}
+    .progress-card{
+      background:rgba(255,255,255,.78);border:1px solid rgba(185,160,223,.35);
+      border-radius:18px;padding:15px 18px;max-width:500px;margin:24px auto 28px;
+      box-shadow:var(--sombra)
+    }
+    .progress-top{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;margin-bottom:9px}
+    .bar{height:10px;background:#eee8f4;border-radius:20px;overflow:hidden}
+    .bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--lila),var(--menta-oscuro));transition:width .3s}
+    .calendar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+    .day{
+      position:relative;min-height:116px;border:1px solid rgba(128,99,170,.22);
+      border-radius:18px;background:rgba(255,255,255,.84);box-shadow:var(--sombra);
+      color:var(--tinta);cursor:pointer;padding:14px 8px;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:7px;transition:transform .18s,box-shadow .18s;
+    }
+    .day:not(:disabled):hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(91,70,113,.18)}
+    .day:disabled{cursor:not-allowed;opacity:.65;background:rgba(244,240,247,.82)}
+    .day .number{font-family:Georgia,serif;font-size:2rem;color:var(--lila-oscuro)}
+    .day .symbol{font-size:1.25rem}
+    .day .small{font-size:.75rem;color:#857a8d}
+    .day.done{background:linear-gradient(145deg,#f5efff,#effaf5);border-color:#a8d2c1}
+    .day.done .number{color:var(--menta-oscuro)}
+    .day.today{outline:2px solid var(--lila);outline-offset:2px}
+    footer{text-align:center;margin-top:28px;font-family:Georgia,serif;color:#857a8d;font-style:italic}
+    .modal{position:fixed;inset:0;background:rgba(50,38,62,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+    .modal.show{display:flex}
+    .modal-card{position:relative;background:var(--crema);border-radius:24px;padding:28px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 24px 70px #30233d55;text-align:center}
+    .close{position:absolute;right:14px;top:12px;border:0;background:#eee7f4;color:#665578;border-radius:50%;width:36px;height:36px;font-size:1.2rem;cursor:pointer}
+    .modal-day{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--menta-oscuro)}
+    h2{font-family:Georgia,serif;font-weight:normal;font-size:2rem;color:#6f5b86;margin:9px 0 14px}
+    .message{line-height:1.75;white-space:pre-line;margin:12px auto;max-width:440px}
+    .media{display:block;max-width:100%;max-height:55vh;margin:16px auto;border-radius:14px}
+    video.media{width:100%}
+    audio{width:100%;margin:16px 0}
+    .coupon{border:2px dashed var(--lila);border-radius:16px;padding:22px;margin:18px 0;background:#f8f2ff}
+    .coupon strong{display:block;font-family:Georgia,serif;font-size:1.5rem;color:var(--lila-oscuro);margin-bottom:8px}
+    .hint{font-size:.8rem;color:#8b8190;margin-top:18px}
+    @media(max-width:600px){
+      .wrap{padding-top:28px}.calendar{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+      .day{min-height:102px;border-radius:15px}.day .number{font-size:1.7rem}
+      .modal-card{padding:25px 18px}
+    }
+    @media(max-width:370px){.calendar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Un regalito para ti · Navidad 2026</div>
+      <h1>24 días contigo ♡</h1>
+      <p class="subtitle">Cada día es una pequeña sorpresa. Abre una casilla, disfruta lo que hay dentro y guarda este recuerdo. He preparado todo con mucho cariño para ti.</p>
+    </header>
+
+    <section class="progress-card" aria-label="Tu progreso">
+      <div class="progress-top"><span>Tu calendario</span><strong id="progressText">0 de 24 sorpresas</strong></div>
+      <div class="bar"><div class="bar-fill" id="progressBar"></div></div>
+    </section>
+
+    <section class="calendar" id="calendar" aria-label="Calendario de Adviento"></section>
+    <footer>Hecho especialmente para ti ♡</footer>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <article class="modal-card">
+      <button class="close" id="closeModal" aria-label="Cerrar">×</button>
+      <div class="modal-day" id="modalDay"></div>
+      <h2 id="modalTitle"></h2>
+      <div id="modalContent"></div>
+      <p class="hint">Una sorpresa más para guardar en el corazón ♡</p>
+    </article>
+  </div>
+
+  <script>
+    // PERSONALIZA AQUÍ: cambia títulos, mensajes y archivos por los tuyos.
+    // Coloca tus archivos dentro de la carpeta "assets".
+    // Tipos disponibles: "text", "photo", "video", "audio", "drawing", "coupon".
+    const YEAR = 2026;
+    const START_MONTH = 12; // Diciembre
+    const STORAGE_KEY = "24-dias-contigo-progreso-v1";
+
+    const surprises = [
+      { type:"text", title:"Una pequeña carta", message:"Quería comenzar este calendario recordándote lo especial que eres para mí. Te amo con todo mi corazon, gracias por estar en mi vida. ♡" },
+      { type:"photo", title:"Un recuerdo favorito", message:"Ese dia supe que te iba amar siempre.", file:"assets/foto1.jpg" },
+      { type:"audio", title:"Un mensaje para tus oídos", message:"Preparé este audio para ti.", file:"assets/audio-01.mp3" },
+      { type:"coupon", title:"Vale por una cita", message:"Este cupón se puede canjear por una cita planeada por mí. ¡Tú eliges el día!", coupon:"UNA CITA ESPECIAL ♡" },
+      { type:"drawing", title:"Un dibujito para ti", message:"Lo hice pensando en ti.", file:"assets/dibujo-01.png" },
+      { type:"video", title:"Un videíto", message:"Dale al play y disfruta.", file:"assets/video-01.mp4" },
+      { type:"text", title:"Siete cosas que me gustan de ti", message:"1. Tu forma de ser.\n2. Cómo me haces reír.\n3. Tu manera de hablar.\n4. Los momentos que compartimos.\n5. Tu cariño.\n6. Tus ocurrencias.\n7. Que seas tú. ♡" },
+      { type:"photo", title:"Otro recuerdo bonito", message:"Me arrepiento tanto de no haber permitido que estuvieras conmigo en ese día tan especial.", file:"assets/foto2.jpg" },
+      { type:"coupon", title:"Vale por tu postre favorito", message:"Canjeable por un postre elegido por ti.", coupon:"UN POSTRE PARA TI ♡" },
+      { type:"audio", title:"Una nota de voz", message:"Escucha este mensajito.", file:"assets/audio-02.mp3" },
+      { type:"drawing", title:"Un dibujo especial", message:"Una creación hecha con cariño.", file:"assets/dibujo-02.png" },
+      { type:"text", title:"Un deseo para nosotros", message:"Deseo que sigamos creando recuerdos, aprendiendo juntos y encontrando motivos para sonreír. ♡" },
+      { type:"video", title:"Un recuerdo en movimiento", message:"Un pequeño video que quería compartir contigo.", file:"assets/video-02.mp4" },
+      { type:"photo", title:"Nunca olvides", message:"Mis ojos solo te miran a ti.", file:"assets/foto3.jpg" },
+      { type:"coupon", title:"Vale por una tarde de juegos", message:"Una tarde para jugar, reír y pasarla bien.", coupon:"TARDE DE JUEGOS ♡" },
+      { type:"text", title:"Gracias por...", message:"Gracias por las conversaciones, las risas, la paciencia y todos esos detalles que hacen especiales los días normales." },
+      { type:"audio", title:"Algo que quería decirte", message:"Sube un poquito el volumen.", file:"assets/audio-03.mp3" },
+      { type:"drawing", title:"Una última ilustración", message:"Espero que te guste este dibujito.", file:"assets/dibujo-03.png" },
+      { type:"photo", title:"Ignoremos la mala calidad", message:"recuerda la diva que tiene como novia.", file:"assets/foto4.jpg" },
+      { type:"coupon", title:"Vale por elegir el plan", message:"Hoy tú eliges qué actividad hacemos juntos.", coupon:"TÚ ELIGES EL PLAN ♡" },
+      { type:"video", title:"Un video hecho para ti", message:"Espero que te saque una sonrisa.", file:"assets/video-03.mp4" },
+      { type:"text", title:"Mi deseo navideño", message:"Que nunca nos falten razones para reír, apoyarnos y disfrutar de las pequeñas cosas. Feliz Navidad adelantada. ♡" },
+      { type:"photo", title:"Una vista al futuro", message:"Te imaginas como se verían nuestras hijas así de cachetonas.", file:"assets/foto5.jpg" },
+      { type:"text", title:"La sorpresa final", message:"¡Llegaste al último día! Este calendario termina, pero espero que sigamos llenando muchos días de recuerdos bonitos. Gracias por abrir cada sorpresa. Te quiero mucho. ♡" }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    let opened = new Set();
+    try { opened = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")); } catch(e) {}
+
+    function todayInSantoDomingo(){
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone:"America/Santo_Domingo", year:"numeric", month:"2-digit", day:"2-digit"
+      }).formatToParts(new Date());
+      const value = {};
+      parts.forEach(p => value[p.type] = p.value);
+      return { year:Number(value.year), month:Number(value.month), day:Number(value.day) };
+    }
+
+    function availableDay(day){
+      const now = todayInSantoDomingo();
+      const target = new Date(YEAR, START_MONTH - 1, day);
+      const today = new Date(now.year, now.month - 1, now.day);
+      return today >= target;
+    }
+
+    function saveProgress(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
+      updateProgress();
+    }
+
+    function updateProgress(){
+      const count = opened.size;
+      $("progressText").textContent = `${count} de 24 sorpresas`;
+      $("progressBar").style.width = `${(count / 24) * 100}%`;
+    }
+
+    function renderCalendar(){
+      const calendar = $("calendar");
+      calendar.innerHTML = "";
+      surprises.forEach((item, index) => {
+        const day = index + 1;
+        const unlocked = availableDay(day);
+        const done = opened.has(day);
+        const button = document.createElement("button");
+        button.className = "day" + (done ? " done" : "") + (unlocked && !done ? " today" : "");
+        button.disabled = !unlocked;
+        button.innerHTML = `
+          <span class="symbol">${done ? "♡" : unlocked ? "✦" : "🔒"}</span>
+          <span class="number">${String(day).padStart(2,"0")}</span>
+          <span class="small">${done ? "Abierto" : unlocked ? "Abrir sorpresa" : "Próximamente"}</span>`;
+        if(unlocked) button.addEventListener("click", () => openSurprise(day));
+        calendar.appendChild(button);
+      });
+      updateProgress();
+    }
+
+    function openSurprise(day){
+      if(!availableDay(day)) return;
+      const item = surprises[day - 1];
+      opened.add(day);
+      saveProgress();
+
+      $("modalDay").textContent = `Día ${String(day).padStart(2,"0")} · Diciembre ${YEAR}`;
+      $("modalTitle").textContent = item.title;
+      const content = $("modalContent");
+      content.innerHTML = "";
+      if(item.message){
+        const p = document.createElement("p");
+        p.className = "message";
+        p.textContent = item.message;
+        content.appendChild(p);
+      }
+
+      if(item.type === "coupon"){
+        const coupon = document.createElement("div");
+        coupon.className = "coupon";
+        const strong = document.createElement("strong");
+        strong.textContent = item.coupon || "UN CUPÓN ESPECIAL ♡";
+        coupon.appendChild(strong);
+        coupon.append("Canjeable cuando quieras coordinarlo conmigo.");
+        content.appendChild(coupon);
+      } else if(item.file && ["photo","drawing"].includes(item.type)){
+        const img = document.createElement("img");
+        img.className = "media";
+        img.src = item.file;
+        img.alt = item.title;
+        img.onerror = () => { img.replaceWith(missingFile(item.file)); };
+        content.appendChild(img);
+      } else if(item.file && item.type === "video"){
+        const video = document.createElement("video");
+        video.className = "media"; video.controls = true; video.playsInline = true;
+        const source = document.createElement("source");
+        source.src = item.file; source.type = "video/mp4";
+        video.appendChild(source);
+        video.append("Tu navegador no puede reproducir este video.");
+        video.onerror = () => video.replaceWith(missingFile(item.file));
+        content.appendChild(video);
+      } else if(item.file && item.type === "audio"){
+        const audio = document.createElement("audio");
+        audio.controls = true;
+        const source = document.createElement("source");
+        source.src = item.file; source.type = "audio/mpeg";
+        audio.appendChild(source);
+        audio.append("Tu navegador no puede reproducir este audio.");
+        content.appendChild(audio);
+      }
+      $("modal").classList.add("show");
+      renderCalendar();
+    }
+
+    function missingFile(path){
+      const note = document.createElement("p");
+      note.className = "hint";
+      note.textContent = `Añade tu archivo en: ${path}`;
+      return note;
+    }
+
+    function closeModal(){ $("modal").classList.remove("show"); }
+    $("closeModal").addEventListener("click", closeModal);
+    $("modal").addEventListener("click", (event) => {
+      if(event.target === $("modal")) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if(event.key === "Escape") closeModal();
+    });
+
+    renderCalendar();
+  </script>
+</body>
+</html>

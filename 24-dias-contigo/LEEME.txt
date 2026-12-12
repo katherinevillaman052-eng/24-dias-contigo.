@@ -1,0 +1,29 @@
+24 DÍAS CONTIGO — instrucciones rápidas
+
+1. Abre index.html en Visual Studio Code.
+2. Cambia los textos y títulos dentro del arreglo `surprises` en el JavaScript.
+3. Coloca tus archivos en la carpeta `assets` usando estos nombres de ejemplo:
+   - foto-01.jpg, foto-02.jpg, foto-03.jpg, foto-04.jpg, foto-05.jpg
+   - dibujo-01.png, dibujo-02.png, dibujo-03.png
+   - audio-01.mp3, audio-02.mp3, audio-03.mp3
+   - video-01.mp4, video-02.mp4, video-03.mp4
+4. Si tus archivos tienen otros nombres, cambia la propiedad `file` de la sorpresa correspondiente.
+5. Abre index.html en el navegador para probarlo.
+
+FECHAS
+- Está configurado para abrir las casillas del 1 al 24 de diciembre de 2026.
+- Si quieres cambiar el año, modifica `const YEAR = 2026;`.
+- La fecha se calcula usando la zona horaria de Santo Domingo.
+
+PROGRESO
+- El progreso se guarda en localStorage del navegador y dispositivo de tu novio.
+- Se conserva al cerrar y volver a abrir el mismo sitio en el mismo navegador.
+- No se sincroniza entre dispositivos o navegadores.
+- No borres los datos del sitio si quieres conservar el progreso.
+- Para probar desde cero en tu navegador, puedes cambiar STORAGE_KEY por otro nombre.
+
+PUBLICACIÓN
+- Puedes publicar los archivos con GitHub Pages. El archivo index.html debe estar en la raíz del repositorio.
+- La página publicada será accesible públicamente mediante su enlace.
+- No subas información privada ni archivos que no quieras que cualquiera con el enlace pueda ver.
+- Si quieres progreso sincronizado entre varios dispositivos, hace falta añadir una base de datos/backend (por ejemplo, Supabase o Firebase); localStorage por sí solo no puede hacerlo.
